@@ -11,28 +11,22 @@ const message = document.getElementById("message");
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  const loginId = document.getElementById("loginId").value.trim();
+  const loginId = document.getElementById("loginId").value.trim().toLowerCase();
   const password = document.getElementById("password").value;
+
+  // ログインIDの形式を確認
+  if (!/^[a-z0-9_-]{3,20}$/.test(loginId)) {
+    message.textContent =
+      "ログインIDは半角英数字・_・- の3〜20文字で入力してください。";
+    return;
+  }
 
   try {
     message.textContent = "ログイン中...";
 
-    let loginEmail;
-
-    // @ が含まれていれば既存ユーザーのメールアドレス
-    if (loginId.includes("@")) {
-      loginEmail = loginId;
-    } else {
-      // 新規ユーザーのIDから内部用アドレスを生成
-      const normalizedId = loginId.toLowerCase();
-
-      if (!/^[a-z0-9_-]{3,20}$/.test(normalizedId)) {
-        message.textContent = "IDまたはパスワードを確認してください。";
-        return;
-      }
-
-      loginEmail = `${normalizedId}@login.minamisanriku.invalid`;
-    }
+    // Firebase内部用アドレスを生成
+    const loginEmail =
+      `${loginId}@login.minamisanriku.invalid`;
 
     await signInWithEmailAndPassword(
       auth,
@@ -48,6 +42,6 @@ form.addEventListener("submit", async (e) => {
     console.error(error);
 
     message.textContent =
-      "ログインできませんでした。IDまたはメールアドレスとパスワードを確認してください。";
+      "ログインできませんでした。IDまたはパスワードを確認してください。";
   }
 });

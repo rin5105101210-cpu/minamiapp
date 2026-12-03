@@ -27,7 +27,7 @@ const saveProfileBtn = document.getElementById("saveProfileBtn");
 const cancelEditBtn = document.getElementById("cancelEditBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 
-const accountInfo = email.closest(".info-group");
+const accountInfo = document.getElementById("accountInfo");
 
 let currentUser = null;
 let currentUsername = "";
@@ -65,18 +65,7 @@ function displayBio(text) {
   );
 }
 
-// アカウント情報のラベルを変更する
-function setAccountLabel(label) {
-  if (!accountInfo) return;
-
-  const labelElement = accountInfo.querySelector("label");
-
-  if (labelElement) {
-    labelElement.textContent = label;
-  }
-}
-
-// 表示するプロフィールを読み込む
+// プロフィール読み込み
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
     window.location.href = "login.html";
@@ -115,19 +104,15 @@ onAuthStateChanged(auth, async (user) => {
     username.textContent = currentUsername;
     displayBio(currentBio || "未設定");
 
-    // 自分のページの場合
+    // 自分のマイページ
     if (isOwnPage) {
-      if (data.loginId) {
-        // 新規登録ユーザー：ログインIDを表示
-        setAccountLabel("ログインID");
-        email.textContent = data.loginId;
-      } else {
-        // 既存ユーザー：従来のメールアドレスを表示
-        setAccountLabel("メールアドレス");
-        email.textContent = user.email || "未設定";
-      }
 
-      if (accountInfo) accountInfo.hidden = false;
+      // ログインIDを表示
+      email.textContent = data.loginId || "未設定";
+
+      if (accountInfo) {
+        accountInfo.hidden = false;
+      }
 
       editUsername.value = currentUsername;
       editBio.value = currentBio;
@@ -136,8 +121,11 @@ onAuthStateChanged(auth, async (user) => {
       logoutBtn.hidden = false;
 
     } else {
-      // 他人のページの場合
-      if (accountInfo) accountInfo.hidden = true;
+
+      // 他人のプロフィールではIDを非表示
+      if (accountInfo) {
+        accountInfo.hidden = true;
+      }
 
       editProfileBtn.hidden = true;
       editForm.hidden = true;
@@ -186,12 +174,12 @@ saveProfileBtn.addEventListener("click", async () => {
   const newBio = editBio.value.trim();
 
   if (!newUsername) {
-    message.textContent = "ユーザー名を入力してください。";
+    message.textContent = "名前を入力してください。";
     return;
   }
 
   if (newUsername.length > 30) {
-    message.textContent = "ユーザー名は30文字以内にしてください。";
+    message.textContent = "名前は30文字以内にしてください。";
     return;
   }
 

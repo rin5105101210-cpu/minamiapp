@@ -22,18 +22,27 @@
     <form id="loginForm">
 
       <div class="form-group">
-        <label for="loginId">ログインID・メールアドレス</label>
-<input
-  type="text"
-  id="loginId"
-  placeholder="IDまたはメールアドレス"
-  required
->
+        <label for="loginId">ログインID</label>
+        <input
+          type="text"
+          id="loginId"
+          placeholder="ログインIDを入力"
+          autocomplete="username"
+          minlength="3"
+          maxlength="20"
+          required
+        >
       </div>
 
       <div class="form-group">
         <label for="password">パスワード</label>
-        <input type="password" id="password" placeholder="パスワードを入力" required>
+        <input
+          type="password"
+          id="password"
+          placeholder="パスワードを入力"
+          autocomplete="current-password"
+          required
+        >
       </div>
 
       <button type="submit">ログインする →</button>
