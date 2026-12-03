@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>地域イベントアプリ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navigation">
+  <a href="../index.html">🏠 ホーム</a>
+  <a href="../mypage.html">👤 マイページ</a>
+</nav>
+<header>
+  <h1>📅 地域イベント情報</h1>
+</header>
+
+<section class="calendar">
+  <h2>📅 イベントカレンダー</h2>
+
+  <div class="calendar-header">
+    <button id="prevMonth">◀</button>
+    <h3 id="currentMonth"></h3>
+    <button id="nextMonth">▶</button>
+  </div>
+
+  <div id="calendar"></div>
+</section>
+
+<section id="tagFilter" class="tag-filter">
+  <button class="tag active" data-tag="all">#すべて</button>
+</section>
+
+<section class="tag-search">
+  <input type="text" id="tagSearch" placeholder="🔍 ハッシュタグ検索">
+</section>
+
+<main>
+
+  <section class="add-event">
+    <h2>➕ イベント追加</h2>
+
+    <input id="title" placeholder="イベント名（必須）">
+    <input id="date" type="date">
+    <input id="place" placeholder="場所（必須）">
+
+    <input id="organizer" placeholder="主催者（必須）">
+    <input id="contact" placeholder="連絡先（必須）">
+
+    <textarea id="description" placeholder="説明"></textarea>
+
+    <input id="tags" placeholder="#夏祭り#音楽">
+   <div class="image-select">
+  <input id="image" type="file" accept="image/jpeg,image/png">
+
+  <button type="button" id="clearImage">
+    選択を取り消す
+  </button>
+
+  <p id="imageMessage">写真は5MBまで選択できます。</p>
+
+  <img
+    id="imagePreview"
+    style="display:none; max-width:100%; max-height:250px; object-fit:contain;"
+    alt="写真プレビュー"
+  >
+</div>
+    <input id="formLink" type="url" placeholder="参加フォームURL（任意）">
+
+    <button id="addBtn">追加</button>
+  </section>
+
+</main>
+
+<script type="module" src="script.js"></script>
+<script type="module" src="../auth-guard.js"></script>
+</body>
+</html>

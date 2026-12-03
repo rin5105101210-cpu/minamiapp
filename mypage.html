@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マイページ｜南三陸アプリ</title>
+  <link rel="stylesheet" href="mypage.css">
+</head>
+<body>
+
+  <main class="mypage-container">
+
+    <a class="home-link" href="index.html">← ホームに戻る</a>
+
+    <div class="profile-header">
+      <div class="profile-icon">👤</div>
+      <p class="sub-title">MY PAGE</p>
+      <h1>マイページ</h1>
+      <p class="description">
+        あなたの南三陸アカウント
+      </p>
+    </div>
+
+    <section class="profile-card">
+
+      <div class="profile-section-heading">
+        <p class="section-label">PROFILE</p>
+
+        <button id="editProfileBtn" class="edit-icon" type="button">
+          ✏️ 編集
+        </button>
+      </div>
+
+      <div class="info-group">
+        <span class="info-icon">👤</span>
+        <div>
+          <p class="info-label">ユーザー名</p>
+          <p id="username" class="info-value">読み込み中...</p>
+        </div>
+      </div>
+
+      <div class="info-group">
+        <span class="info-icon">✉️</span>
+        <div>
+          <p class="info-label">メールアドレス（本人のみ）</p>
+          <p id="email" class="info-value"></p>
+        </div>
+      </div>
+
+      <div class="info-group">
+        <span class="info-icon">📝</span>
+        <div>
+          <p class="info-label">自己紹介</p>
+          <p id="bio" class="info-value bio-value"></p>
+        </div>
+      </div>
+
+      <!-- プロフィール編集画面 -->
+      <div id="editForm" class="edit-form" hidden>
+
+        <h2>プロフィール編集</h2>
+
+        <label for="editUsername">ユーザー名</label>
+        <input
+          type="text"
+          id="editUsername"
+          maxlength="30"
+          placeholder="ユーザー名"
+        >
+
+        <label for="editBio">自己紹介・URL</label>
+        <textarea
+          id="editBio"
+          maxlength="1000"
+          placeholder="自己紹介やWebサイト・SNSのURLを書いてね"
+        ></textarea>
+
+        <div class="edit-buttons">
+          <button id="saveProfileBtn" type="button">
+            変更を保存
+          </button>
+
+          <button id="cancelEditBtn" type="button">
+            キャンセル
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <div class="account-message">
+      <span>🌊</span>
+      <p>南三陸の魅力を、みんなでつなげよう。</p>
+    </div>
+
+    <button id="logoutBtn">ログアウト</button>
+
+    <p id="message"></p>
+
+  </main>
+
+  <script type="module" src="mypage.js"></script>
+
+</body>
+</html>
