@@ -1,0 +1,317 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    "Segoe UI",
+    "Hiragino Kaku Gothic ProN",
+    sans-serif;
+
+  background: linear-gradient(
+    135deg,
+    #edf8fb,
+    #f8fbfc
+  );
+
+  color: #334b57;
+  padding: 25px 15px;
+}
+
+.mypage-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.home-link {
+  display: inline-block;
+  color: #39869a;
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.home-link:hover {
+  text-decoration: underline;
+}
+
+/* ヘッダー */
+.profile-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.profile-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.sub-title {
+  color: #64a7b8;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.profile-header h1 {
+  font-size: 28px;
+  color: #245b70;
+  margin: 8px 0;
+}
+
+.description {
+  color: #8299a3;
+  font-size: 14px;
+}
+
+/* プロフィールカード */
+.profile-card {
+  background: white;
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(49, 104, 122, 0.08);
+}
+
+.profile-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-label {
+  color: #64a7b8;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.edit-icon {
+  padding: 9px 16px;
+  border: 1px solid #b8d7df;
+  border-radius: 20px;
+  background: #f3fafc;
+  color: #32899d;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.edit-icon:hover {
+  background: #e3f3f7;
+}
+
+.edit-icon[hidden] {
+  display: none;
+}
+
+/* 情報表示 */
+.info-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #edf2f4;
+}
+
+.info-icon {
+  font-size: 23px;
+  min-width: 30px;
+}
+
+.info-label {
+  font-size: 13px;
+  color: #8a9fa8;
+  margin-bottom: 6px;
+}
+
+.info-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #365967;
+  overflow-wrap: anywhere;
+}
+
+.bio-value {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-weight: normal;
+}
+
+.bio-value a {
+  color: #27869e;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* 編集フォーム */
+.edit-form {
+  margin-top: 25px;
+  padding: 22px;
+  background: #f5fafb;
+  border: 1px solid #e2eef1;
+  border-radius: 15px;
+}
+
+.edit-form[hidden] {
+  display: none;
+}
+
+.edit-form h2 {
+  font-size: 19px;
+  color: #245b70;
+  margin-bottom: 18px;
+}
+
+.edit-form label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #456575;
+  margin: 16px 0 8px;
+}
+
+.edit-form input,
+.edit-form textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbdde5;
+  border-radius: 10px;
+  background: white;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.edit-form textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.edit-form input:focus,
+.edit-form textarea:focus {
+  outline: none;
+  border-color: #55a6bd;
+  box-shadow: 0 0 0 3px rgba(85, 166, 189, 0.15);
+}
+
+/* ボタン */
+.edit-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.edit-buttons button {
+  flex: 1;
+  padding: 13px 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#saveProfileBtn {
+  background: #32899d;
+  color: white;
+}
+
+#saveProfileBtn:hover {
+  background: #246d80;
+}
+
+#saveProfileBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#cancelEditBtn {
+  background: #e7eff2;
+  color: #456575;
+}
+
+#cancelEditBtn:hover {
+  background: #dce9ed;
+}
+
+/* メッセージ */
+.account-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 25px 0;
+  color: #6e929e;
+  font-size: 14px;
+  text-align: center;
+}
+
+.account-message span {
+  font-size: 20px;
+}
+
+#logoutBtn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d9e5e9;
+  border-radius: 12px;
+  background: white;
+  color: #6c8791;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#logoutBtn:hover {
+  background: #f1f7f9;
+}
+
+#message {
+  text-align: center;
+  color: #32899d;
+  margin-top: 15px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* スマホ対応 */
+@media (max-width: 480px) {
+
+  body {
+    padding: 18px 12px;
+  }
+
+  .profile-card {
+    padding: 20px 16px;
+  }
+
+  .profile-header h1 {
+    font-size: 25px;
+  }
+
+  .info-value {
+    font-size: 15px;
+  }
+
+  .edit-form {
+    padding: 17px;
+  }
+
+  .edit-buttons {
+    flex-direction: column;
+  }
+
+  .edit-buttons button {
+    width: 100%;
+  }
+
+}

@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新規登録｜南三陸アプリ</title>
+  <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+  <main class="register-container">
+
+    <div class="logo">🌊</div>
+
+    <p class="sub-title">MINAMISANRIKU</p>
+    <h1>新しいつながりを、ここから。</h1>
+    <p class="description">
+      南三陸の魅力を一緒に見つけてみませんか？
+    </p>
+
+    <form id="registerForm">
+
+      <div class="form-group">
+        <label for="username">ユーザー名</label>
+        <input type="text" id="username"
+          placeholder="ユーザー名を入力"
+          required maxlength="20">
+      </div>
+
+      <div class="form-group">
+       <label for="loginId">ログインID</label>
+<input
+  type="text"
+  id="loginId"
+  placeholder="好きなIDを入力"
+  minlength="3"
+  maxlength="20"
+  pattern="[a-zA-Z0-9_-]+"
+  required
+>
+      </div>
+
+      <div class="form-group">
+        <label for="password">パスワード</label>
+        <input type="password" id="password"
+          placeholder="6文字以上で入力"
+          required minlength="6">
+        <p class="input-note">※ 6文字以上で設定してください</p>
+      </div>
+
+      <div class="form-group">
+        <label for="bio">自己紹介</label>
+        <textarea id="bio"
+          placeholder="好きなことや南三陸への思いなどを書いてみよう！"
+          maxlength="200"></textarea>
+        <p class="input-note">200文字以内</p>
+      </div>
+
+      <button type="submit">アカウントを作成する →</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <div class="bottom-link">
+      すでにアカウントをお持ちの方は
+      <a href="login.html">ログイン</a>
+    </div>
+
+    <a href="index.html" class="back-link">← ホームに戻る</a>
+
+  </main>
+
+  <script type="module" src="register.js"></script>
+
+</body>
+</html>

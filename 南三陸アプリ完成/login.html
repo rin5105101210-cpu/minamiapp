@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ログイン｜南三陸アプリ</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <main class="login-container">
+
+    <div class="logo">🌊</div>
+
+    <p class="sub-title">MINAMISANRIKU</p>
+    <h1>おかえりなさい</h1>
+    <p class="description">
+      南三陸の魅力を、ここから一緒に。
+    </p>
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label for="loginId">ログインID・メールアドレス</label>
+<input
+  type="text"
+  id="loginId"
+  placeholder="IDまたはメールアドレス"
+  required
+>
+      </div>
+
+      <div class="form-group">
+        <label for="password">パスワード</label>
+        <input type="password" id="password" placeholder="パスワードを入力" required>
+      </div>
+
+      <button type="submit">ログインする →</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <div class="bottom-link">
+      アカウントをお持ちでない方は
+      <a href="register.html">新規登録</a>
+    </div>
+
+    <a href="index.html" class="back-link">← ホームに戻る</a>
+
+  </main>
+
+  <script type="module" src="login.js"></script>
+
+</body>
+</html>
